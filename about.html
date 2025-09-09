@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MyProject — About / Services</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="index.html">MyProject</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero header -->
+  <header class="bg-light py-5 border-bottom">
+    <div class="container">
+      <h1 class="display-6 mb-1">Services</h1>
+      <p class="text-secondary mb-0">Design & composition using native Bootstrap 5 components.</p>
+    </div>
+  </header>
+
+  <!-- Two-column content -->
+  <main class="container py-5">
+    <div class="row g-5 align-items-center">
+      <div class="col-md-6">
+        <h2 class="h4">Design & Composition</h2>
+        <p class="text-secondary">We craft hero sections, cards, and layouts that feel cohesive and modern.</p>
+
+        <ul class="list-unstyled">
+          <li class="mb-2"><strong>Landing pages:</strong> Hero + features + CTA flows.</li>
+          <li class="mb-2"><strong>Dashboards:</strong> Sidebars + cards + content grid.</li>
+          <li class="mb-2"><strong>Contact & Forms:</strong> Accessible, validated forms.</li>
+        </ul>
+      </div>
+
+      <div class="col-md-6">
+        <!-- Use an illustration or screenshot here -->
+        <img src="assets/img/services.jpg" alt="services illustration" class="img-fluid rounded-3 shadow-sm">
+      </div>
+    </div>
+
+    <!-- More highlights -->
+    <section class="mt-5">
+      <h3 class="h5 mb-3">Feature highlights</h3>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h4 class="h6">Component-first</h4>
+              <p class="text-secondary mb-0">Reuse small blocks to assemble varied pages quickly.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h4 class="h6">Responsive by default</h4>
+              <p class="text-secondary mb-0">Grid + utilities make it easy to scale across devices.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h4 class="h6">Accessible markup</h4>
+              <p class="text-secondary mb-0">We add proper labels and semantic structure.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-top mt-5">
+    <div class="container py-4 d-flex flex-column flex-md-row justify-content-between small">
+      <span class="text-secondary">© <span id="currentYearAbout"></span> MyProject</span>
+      <ul class="nav gap-3">
+        <li class="nav-item"><a class="nav-link px-0 text-secondary" href="#">Privacy</a></li>
+        <li class="nav-item"><a class="nav-link px-0 text-secondary" href="#">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('currentYearAbout').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

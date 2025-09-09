@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MyProject — Contact</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="index.html">MyProject</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contact container -->
+  <section class="container py-5" style="max-width: 760px;">
+    <h1 class="h3 mb-4">Contact us</h1>
+
+    <!-- success/error alert placeholder -->
+    <div id="formAlertPlaceholder"></div>
+
+    <form id="contactForm" class="needs-validation" novalidate>
+      <div class="mb-3">
+        <label for="nameInput" class="form-label">Name</label>
+        <input id="nameInput" name="name" type="text" class="form-control" required>
+        <div class="invalid-feedback">Please enter your name.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="emailInput" class="form-label">Email</label>
+        <input id="emailInput" name="email" type="email" class="form-control" required>
+        <div class="invalid-feedback">Please enter a valid email address.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="subjectInput" class="form-label">Subject</label>
+        <input id="subjectInput" name="subject" type="text" class="form-control" required>
+        <div class="invalid-feedback">Please add a subject.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="messageInput" class="form-label">Message</label>
+        <textarea id="messageInput" name="message" class="form-control" rows="6" required></textarea>
+        <div class="invalid-feedback">Please write a message.</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-top mt-5">
+    <div class="container py-4 d-flex flex-column flex-md-row justify-content-between small">
+      <span class="text-secondary">© <span id="currentYearContact"></span> MyProject</span>
+      <ul class="nav gap-3">
+        <li class="nav-item"><a class="nav-link px-0 text-secondary" href="#">Privacy</a></li>
+        <li class="nav-item"><a class="nav-link px-0 text-secondary" href="#">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Contact form validation & fake submission -->
+  <script>
+    document.getElementById('currentYearContact').textContent = new Date().getFullYear();
+
+    (function () {
+      'use strict';
+      const form = document.getElementById('contactForm');
+      const placeholder = document.getElementById('formAlertPlaceholder');
+
+      function showAlert(type, message) {
+        // type: 'success' | 'danger'
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = [
+          `<div class="alert alert-${type} alert-dismissible fade show" role="alert">`,
+          `<div>${message}</div>`,
+          `<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>`,
+          `</div>`
+        ].join('');
+        placeholder.innerHTML = '';
+        placeholder.append(wrapper);
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (!form.checkValidity()) {
+          form.classList.add('was-validated');
+          showAlert('danger', 'Please correct the errors in the form.');
+          return;
+        }
+
+        // Simulate successful submission (no backend)
+        showAlert('success', 'Thanks! Your message has been received. We will contact you soon.');
+        form.reset();
+        form.classList.remove('was-validated');
+      }, false);
+    })();
+  </script>
+</body>
+</html>

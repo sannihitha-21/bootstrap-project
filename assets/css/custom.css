@@ -1,0 +1,36 @@
+/* assets/css/custom.css */
+
+/* Basic typography & spacing */
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Hero title color and subtle text */
+.hero-title {
+  color: #262525; /* bootstrap primary color */
+}
+
+/* Slight card hover lift */
+.card:hover {
+  transform: translateY(-6px);
+  transition: transform .18s ease;
+}
+
+/* Rounded buttons a touch bigger */
+.btn-lg {
+  padding: .75rem 1.25rem;
+}
+
+/* Footer smaller text and muted color */
+footer {
+  background: white;
+}
+footer .text-secondary {
+  opacity: 0.85;
+}
+
+/* Responsive adjustments for the hero */
+@media (max-width: 991px) {
+  .hero-title { font-size: 1.8rem; }
+}
